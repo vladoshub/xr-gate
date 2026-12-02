@@ -1078,6 +1078,9 @@ for target in ${XR_PACKAGE_DEVICE_TARGETS:-$XR_TARGET_DEVICE}; do
       "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/basalt-vio-config.json"
       "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/profiles/pico4ultra_front_rectified.env"
       "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/profiles/pico4ultra_front_kb4.env"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/mercury_hand_tracking/profiles/pico4ultra_front_kb4.env"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_video/profiles/pico4ultra_front_kb4.env"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_spatial/profiles/pico4ultra_front_kb4.env"
       "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_runtime_adapter/pico4_ultra.json"
     )
   fi

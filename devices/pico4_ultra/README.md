@@ -66,13 +66,24 @@ publishes `camera0` (left, tag3) and `camera1` (right, tag2), as configured in t
 Update the headset sender and this profile together. Older KB4 senders use
 the same dimensions with a different camera order or orientation.
 Basalt loads the [matching KB4 calibration](configs/basalt_vio/pico-basalt-kb4-left-first-calib.json).
-The profile also sets the KB4 camera calibration for optional Mercury and FRAME.
 FRAME uses the standard projection with the same left/right convention as XREAL.
-Mercury hand poses still need a device-specific transform into HMD space for runtime use.
 For another headset, generate its calibration with the sender's
 `prepare_pico_calibration.py --mode kb4`, then point `XR_TRACKING_BASALT_CALIB`
 at its `pico-basalt-kb4-left-first-calib.json`. Both profiles publish the same
 runtime pose stream for the desktop drivers.
+
+### Hands, stereo video and spatial mesh
+
+The KB4 profile starts Mercury, `xr_video` and `xr_spatial` from the same
+Capture Service stereo pair. Mercury and `xr_spatial` use the Pico KB4
+calibration. The runtime adapter places Mercury hand poses relative to the HMD
+using the bundled factory-derived camera mounting estimate. For a different
+unit or head mounting, use a measured `TRACKING_TRANSFORM_CONFIG`.
+
+Install the Mercury models separately with `./download_mercury_models.sh` from
+the packaged XR Gate directory. Mercury, video and spatial are optional
+services. Set `RUN_HAND_TRACKING=0`, `RUN_XR_VIDEO=0` or `RUN_XR_SPATIAL=0`
+before launching to omit any of them. Video is published over SHM.
 
 ## Calibration and paths
 
