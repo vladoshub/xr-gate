@@ -1,0 +1,4 @@
+{
+  "extends": "pico4_ultra.json",
+  "tracking_env": "{root}/devices/pico4_ultra/pico4_ultra_kb4_tracking.env"
+}

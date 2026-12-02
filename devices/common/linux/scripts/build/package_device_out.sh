@@ -847,6 +847,8 @@ if [[ $# -eq 0 ]]; then
   echo "Examples:" >&2
   echo "  ./run_xr_client.sh --config xreal_ultra" >&2
   echo "  ./run_xr_client.sh --config xreal_ultra --no-imu" >&2
+  echo "  ./run_xr_client.sh --config pico4_ultra" >&2
+  echo "  ./run_xr_client.sh --config pico4_ultra_kb4" >&2
   echo "  ./run_xr_client.sh --config leap_motion_uvc_nrf54l15" >&2
   echo "  ./run_xr_client.sh --config leap_motion_uvc" >&2
   echo "Available profiles:" >&2
@@ -874,6 +876,8 @@ Examples:
 ./run_xr_client.sh --config xreal_ultra
 ./run_xr_client.sh --config xreal_ultra --no-imu
 ./run_xr_client.sh --config xreal_ultra_tcp
+./run_xr_client.sh --config pico4_ultra
+./run_xr_client.sh --config pico4_ultra_kb4
 ./run_xr_client.sh --config leap_motion_uvc_nrf54l15
 ./run_xr_client.sh --config leap_motion_uvc
 ./run_xr_client.sh --config-server
@@ -1060,6 +1064,21 @@ for target in ${XR_PACKAGE_DEVICE_TARGETS:-$XR_TARGET_DEVICE}; do
     required+=(
       "$XR_OUT_BIN_ROOT/python/xr_client/configs/xreal_ultra_tcp.json"
       "$XR_OUT_ROOT/devices/xreal_ultra/xreal_ultra_tcp_tracking.env"
+    )
+  fi
+  if [[ "$target" == "pico4_ultra" ]]; then
+    required+=(
+      "$XR_OUT_BIN_ROOT/python/xr_client/configs/pico4_ultra_kb4.json"
+      "$XR_OUT_ROOT/devices/pico4_ultra/pico4_ultra.env"
+      "$XR_OUT_ROOT/devices/pico4_ultra/pico4_ultra_kb4_tracking.env"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/capture_service/pico_tcp_input.yaml"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/capture_service/pico_tcp_input_kb4.yaml"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/pico-basalt-calib.json"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/pico-basalt-kb4-left-first-calib.json"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/basalt-vio-config.json"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/profiles/pico4ultra_front_rectified.env"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/basalt_vio/profiles/pico4ultra_front_kb4.env"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_runtime_adapter/pico4_ultra.json"
     )
   fi
   if [[ -f "$XR_OUT_ROOT/devices/$target/configs/xr_runtime_adapter/xr_21_joint_hand_viewer_verified.json" ]]; then

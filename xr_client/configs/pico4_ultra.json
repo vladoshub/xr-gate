@@ -1,0 +1,51 @@
+{
+  "device_env": "{root}/devices/pico4_ultra/pico4_ultra.env",
+  "registries_to_clean": [
+    "${CAPTURE_REGISTRY}",
+    "${TRACKING_REGISTRY}",
+    "${RUNTIME_TRACKING_REGISTRY}"
+  ],
+  "prestart_control": null,
+  "gate": null,
+  "imu_tap_controls": {
+    "enabled": false
+  },
+  "pre_gate_services": [
+    {
+      "name": "capture_service",
+      "command": ["{common_scripts}/capture_service/start_capture_service.sh"],
+      "wait_streams": [
+        {"registry": "${CAPTURE_REGISTRY}", "stream": "camera0"},
+        {"registry": "${CAPTURE_REGISTRY}", "stream": "camera1"},
+        {"registry": "${CAPTURE_REGISTRY}", "stream": "imu0"}
+      ]
+    }
+  ],
+  "post_gate_services": [
+    {
+      "name": "basalt_vio",
+      "enable_env": "RUN_BASALT",
+      "command": [
+        "{common_scripts}/basalt_vio/start_basalt.sh",
+        "--pose-registry",
+        "${TRACKING_REGISTRY}"
+      ],
+      "wait_streams": [
+        {"registry": "${TRACKING_REGISTRY}", "stream": "hmd_pose"}
+      ],
+      "restart_on_exit": true,
+      "restart_backoff_s": 2.0
+    },
+    {
+      "name": "xr_runtime_adapter",
+      "command": ["{common_scripts}/xr_runtime_adapter/start_xr_runtime_adapter_shm.sh"],
+      "wait_streams": [
+        {"registry": "${RUNTIME_TRACKING_REGISTRY}", "stream": "runtime_hmd_pose"}
+      ],
+      "env": {
+        "XR_FRAME_BODY_TRACKING_CONTROL": "0"
+      }
+    }
+  ],
+  "foreground_services": []
+}

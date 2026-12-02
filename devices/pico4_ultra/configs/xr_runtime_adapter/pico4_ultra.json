@@ -1,0 +1,25 @@
+{
+  "enabled": true,
+  "streams": {
+    "hmd": {
+      "coordinate_transform": {
+        "axis_map": ["x", "z", "y"],
+        "invert_z": true
+      },
+      "orientation_transform": {
+        "enabled": true,
+        "basis_rotation": {"rx_deg": -90.0, "ry_deg": 0.0, "rz_deg": 0.0}
+      },
+      "orientation_offset": {
+        "enabled": true,
+        "multiply_order": "post",
+        "quaternion_xyzw": [
+          0.64543104534558,
+          0.29094203668773266,
+          0.6445247932403761,
+          -0.28872008570682506
+        ]
+      }
+    }
+  }
+}

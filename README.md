@@ -187,6 +187,13 @@ See the [Windows Bluetooth notes](win/README.md#bluetooth-adapter-for-wsl2), inc
 
 The controllers emulate the buttons of real VR controllers - at the moment, the Samsung Gear VR covers most of the main buttons and has a touch panel, and also has an IMU
 
+## PICO 4 Ultra TCP tracking
+
+Run `./run_xr_client.sh --config pico4_ultra` in the Linux runtime package and
+start the rooted PICO sender separately. Use `--config pico4_ultra_kb4` with
+the sender's KB4 mode for full-resolution fisheye views.
+[Setup, calibration, and desktop driver tests](devices/pico4_ultra/README.md)
+
 # Quick start Windows
 
 Requires Windows 11. Default packages require AVX2 support CPU instructions
