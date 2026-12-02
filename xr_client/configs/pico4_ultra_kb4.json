@@ -33,7 +33,7 @@
       "name": "xr_runtime_adapter",
       "command": ["{common_scripts}/xr_runtime_adapter/start_xr_runtime_adapter_shm.sh"],
       "wait_streams": [{ "registry": "${RUNTIME_TRACKING_REGISTRY}", "stream": "runtime_hmd_pose" }],
-      "env": { "XR_FRAME_BODY_TRACKING_CONTROL": "0" }
+      "env": { "XR_FRAME_BODY_TRACKING_CONTROL": "1" }
     },
     {
       "name": "xr_spatial",
