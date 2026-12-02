@@ -1,0 +1,52 @@
+{
+  "extends": "pico4_ultra.json",
+  "tracking_env": "{root}/devices/pico4_ultra/pico4_ultra_kb4_tracking.env",
+  "post_gate_services": [
+    {
+      "name": "basalt_vio",
+      "enable_env": "RUN_BASALT",
+      "command": ["{common_scripts}/basalt_vio/start_basalt.sh", "--pose-registry", "${TRACKING_REGISTRY}"],
+      "wait_streams": [{ "registry": "${TRACKING_REGISTRY}", "stream": "hmd_pose" }],
+      "restart_on_exit": true,
+      "restart_backoff_s": 2.0
+    },
+    {
+      "name": "mercury_hand_tracking",
+      "enable_env": "RUN_HAND_TRACKING",
+      "optional": true,
+      "command": ["{common_scripts}/mercury_hand_tracking/start_hand_tracking.sh", "--hand-registry", "${TRACKING_REGISTRY}"],
+      "wait_streams": [{ "registry": "${TRACKING_REGISTRY}", "stream": "hand_tracking", "timeout_s": 6 }],
+      "env": { "REGISTRY": "${CAPTURE_REGISTRY}" },
+      "restart_on_exit": true,
+      "restart_max_attempts": 2
+    },
+    {
+      "name": "xr_video",
+      "enable_env": "RUN_XR_VIDEO",
+      "optional": true,
+      "command": ["{common_scripts}/xr_video/start_xr_video_backend.sh"],
+      "env": { "REGISTRY": "${CAPTURE_REGISTRY}" },
+      "restart_on_exit": true,
+      "restart_max_attempts": 2
+    },
+    {
+      "name": "xr_runtime_adapter",
+      "command": ["{common_scripts}/xr_runtime_adapter/start_xr_runtime_adapter_shm.sh"],
+      "wait_streams": [{ "registry": "${RUNTIME_TRACKING_REGISTRY}", "stream": "runtime_hmd_pose" }],
+      "env": { "XR_FRAME_BODY_TRACKING_CONTROL": "1" }
+    },
+    {
+      "name": "xr_spatial",
+      "enable_env": "RUN_XR_SPATIAL",
+      "optional": true,
+      "command": ["{common_scripts}/xr_spatial/start_xr_spatial_shm.sh"],
+      "env": {
+        "POSE_REGISTRY": "${TRACKING_REGISTRY}",
+        "RUNTIME_REGISTRY": "${RUNTIME_TRACKING_REGISTRY}",
+        "SPATIAL_PROXY_MESH_RATE_HZ": "10"
+      },
+      "restart_on_exit": true,
+      "restart_max_attempts": 2
+    }
+  ]
+}

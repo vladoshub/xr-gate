@@ -1,0 +1,276 @@
+{
+  "enabled": true,
+  "streams": {
+    "hmd": {
+      "coordinate_transform": {
+        "axis_map": ["x", "z", "y"],
+        "invert_z": true,
+        "offset_m": {"y": 1.6}
+      },
+      "orientation_transform": {
+        "enabled": true,
+        "basis_rotation": {"rx_deg": -90.0, "ry_deg": 0.0, "rz_deg": 0.0}
+      },
+      "orientation_offset": {
+        "enabled": true,
+        "multiply_order": "post",
+        "quaternion_xyzw": [
+          0.4629408016408601,
+          0.5360709811944263,
+          0.46118042123967123,
+          -0.5344402084074161
+        ]
+      }
+    },
+    "hand_tracking_21_joint": {
+      "coordinate_transform": {
+        "rotation_deg": {"x": -49.65245738308496, "y": -7.997294856834925, "z": -12.149812192027674}
+      },
+      "orientation_offset": {
+        "multiply_order": "pre",
+        "quaternion_xyzw": [-0.42319117986357, -0.0186073562284104, -0.12492882859547992, 0.8971932787118001]
+      },
+      "hmd_relative": {
+        "enabled": true,
+        "rotate_with_hmd_orientation": true,
+        "offset_m": {"x": -0.1060233, "y": 0.051962560435551525, "z": 0.0035190374019694846}
+      },
+      "orientation_transform": {
+        "enabled": false,
+        "basis_rotation": {
+          "rx_deg": 0.0,
+          "ry_deg": 0.0,
+          "rz_deg": 0.0
+        }
+      },
+      "virtual_controller_orientation_offset": {
+        "enabled": true,
+        "only_optic": true,
+        "multiply_order": "post",
+        "apply_gesture_yaw": true,
+        "apply_to": {
+          "controller": true,
+          "palm": false,
+          "wrist": false,
+          "joints": false
+        },
+        "left": {
+          "enabled": true,
+          "rx_deg": 0.0,
+          "ry_deg": 0.0,
+          "rz_deg": -75.0,
+          "aim_offset": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.0
+          }
+        },
+        "right": {
+          "enabled": true,
+          "rx_deg": 0.0,
+          "ry_deg": 0.0,
+          "rz_deg": 75.0,
+          "aim_offset": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 0.0
+          }
+        }
+      },
+      "hand_skeleton_orientation_offset": {
+        "enabled": false,
+        "left": {
+          "rx_deg": 0.0,
+          "ry_deg": 0.0,
+          "rz_deg": 0.0
+        },
+        "right": {
+          "rx_deg": 0.0,
+          "ry_deg": 0.0,
+          "rz_deg": 0.0
+        }
+      }
+    },
+    "body_trackers": {
+      "coordinate_transform": {
+        "axis_map": [
+          "x",
+          "z",
+          "y"
+        ],
+        "invert_x": false,
+        "invert_y": false,
+        "invert_z": true,
+        "rotation_deg": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": 1.0,
+        "offset_m": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "hmd_relative": {
+        "enabled": false,
+        "offset_m": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "orientation_transform": {
+        "enabled": false,
+        "basis_rotation": {
+          "rx_deg": 0.0,
+          "ry_deg": 0.0,
+          "rz_deg": 0.0
+        }
+      }
+    },
+    "spatial_proxy_mesh": {
+      "coordinate_transform": {
+        "axis_map": ["x", "z", "y"],
+        "invert_z": true,
+        "offset_m": {"y": 1.6}
+      },
+      "hmd_relative": {
+        "enabled": false,
+        "offset_m": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rotate_with_hmd_orientation": false
+      },
+      "orientation_transform": {
+        "enabled": false,
+        "basis_rotation": {
+          "rx_deg": 0.0,
+          "ry_deg": 0.0,
+          "rz_deg": 0.0
+        }
+      },
+      "mesh_runtime": {
+        "triangle_winding": "auto",
+        "extra_rotation_deg": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "extra_offset_m": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "runtime_binding": {
+          "enabled": true,
+          "apply_origin_position": true,
+          "apply_origin_orientation": true
+        },
+        "camera_relative_runtime": {
+          "enabled": false,
+          "require_hmd": true,
+          "apply_hmd_position": true,
+          "apply_hmd_orientation": true,
+          "max_hmd_age_ms": 250.0,
+          "offset_m": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        }
+      }
+    }
+  },
+  "controller_override": {
+    "mode": "hand_tracking_with_button_priority",
+    "hand_gestures": {
+      "left_enabled": true,
+      "right_enabled": true
+    },
+    "runtime_controller_state": {
+      "publish_shm": true,
+      "registry": "/tmp/runtime_tracking_streams.json",
+      "stream": "runtime_controller_state",
+      "shm_name": "runtime_controller_state",
+      "slots": 1024
+    },
+    "synthetic_hmd_relative_pose": {
+      "left_offset_m": {
+        "x": -0.22,
+        "y": -0.22,
+        "z": -0.35
+      },
+      "right_offset_m": {
+        "x": 0.22,
+        "y": -0.22,
+        "z": -0.35
+      }
+    },
+    "imu_controller_orientation": {
+      "left": {
+        "orientation_offset": {
+          "enabled": true,
+          "multiply_order": "post",
+          "rotation_deg": {
+            "rz_deg": 0.0
+          },
+          "aim_offset": {
+            "pitch_deg": 0.0,
+            "yaw_deg": -10.0
+          }
+        }
+      },
+      "right": {
+        "orientation_offset": {
+          "enabled": true,
+          "multiply_order": "post",
+          "rotation_deg": {
+            "rz_deg": 0.0
+          },
+          "aim_offset": {
+            "pitch_deg": 0.0,
+            "yaw_deg": 10.0
+          }
+        }
+      }
+    },
+    "no_imu_controller_orientation": {
+      "enabled": true,
+      "multiply_order": "post",
+      "left": {
+        "enabled": true,
+        "rx_deg": 0.0,
+        "ry_deg": 0.0,
+        "rz_deg": 0.0,
+        "aim_offset": {
+          "pitch_deg": 0.0,
+          "yaw_deg": -10.0
+        }
+      },
+      "right": {
+        "enabled": true,
+        "rx_deg": 0.0,
+        "ry_deg": 0.0,
+        "rz_deg": 0.0,
+        "aim_offset": {
+          "pitch_deg": 0.0,
+          "yaw_deg": 10.0
+        }
+      }
+    },
+    "static_head_controller_orientation": {
+      "left_euler_deg": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "right_euler_deg": {
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      }
+    }
+  }
+}

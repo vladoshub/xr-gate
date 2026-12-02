@@ -1,0 +1,45 @@
+{
+  "enabled": true,
+  "streams": {
+    "hmd": {
+      "coordinate_transform": {
+        "axis_map": ["x", "z", "y"],
+        "invert_z": true
+      },
+      "orientation_transform": {
+        "enabled": true,
+        "basis_rotation": {"rx_deg": -90.0, "ry_deg": 0.0, "rz_deg": 0.0}
+      },
+      "orientation_offset": {
+        "enabled": true,
+        "multiply_order": "post",
+        "quaternion_xyzw": [
+          0.64543104534558,
+          0.29094203668773266,
+          0.6445247932403761,
+          -0.28872008570682506
+        ]
+      }
+    },
+    "hand_tracking_21_joint": {
+      "coordinate_transform": {
+        "rotation_deg": { "x": -0.99799683, "y": 4.02728807, "z": -13.95402779 }
+      },
+      "orientation_offset": {
+        "multiply_order": "pre",
+        "rotation_deg": { "x": -0.99799683, "y": 4.02728807, "z": -13.95402779 }
+      },
+      "hmd_relative": {
+        "enabled": true,
+        "rotate_with_hmd_orientation": true,
+        "offset_m": { "x": -0.10602330, "y": -0.03357361, "z": -0.03453682 }
+      }
+    },
+    "spatial_proxy_mesh": {
+      "coordinate_transform": {
+        "axis_map": ["x", "z", "y"],
+        "invert_z": true
+      }
+    }
+  }
+}

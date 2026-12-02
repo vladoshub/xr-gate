@@ -2142,9 +2142,15 @@ class Launcher:
             if not spec.start_on_launch:
                 log(f"Skipping {spec.name}: start_on_launch=false")
                 continue
-            started = self.start_service(spec)
-            if started:
-                self.wait_for_service_streams(spec)
+            try:
+                started = self.start_service(spec)
+                if started:
+                    self.wait_for_service_streams(spec)
+            except (OSError, RuntimeError) as exc:
+                if not spec.optional:
+                    raise
+                log(f"[WARN] optional service {spec.name} failed to start: {exc}")
+                self.stop_service_names([spec.name])
 
         log("Cascade started successfully")
         log("All systems are ready. You can now use SteamVR/XR.")
@@ -2166,13 +2172,24 @@ class Launcher:
             for item in list(self.running):
                 code = item.process.poll()
                 if code is not None:
-                    if self.handle_restartable_exit(item, int(code)):
+                    try:
+                        if self.handle_restartable_exit(item, int(code)):
+                            continue
+                    except (OSError, RuntimeError) as exc:
+                        if not item.spec.optional:
+                            raise
+                        log(f"[WARN] optional service {item.spec.name} failed to restart: {exc}")
+                        self.stop_service_names([item.spec.name])
                         continue
                     if int(code) == 0 and item.spec.allow_normal_exit:
                         log(f"{item.spec.name} exited normally; leaving service stopped")
                         self.unregister_running_item(item)
                         continue
                     self.print_log_tail(item.log_path)
+                    if item.spec.optional:
+                        log(f"[WARN] optional service {item.spec.name} exited with code {code}")
+                        self.unregister_running_item(item)
+                        continue
                     self.fail(f"{item.spec.name} exited with code {code}")
             time.sleep(1.0)
 

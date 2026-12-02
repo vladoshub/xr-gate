@@ -1,0 +1,36 @@
+version: 1
+
+service:
+  profile: pico4ultra_front_rectified
+  namespace: pico4ultra_tcp
+  publish: [shm]
+
+camera:
+  enabled: true
+  driver: tcp
+  layout: stereo
+  timestamp_mode: sender_capture
+  stall_exit_ms: 2000
+  slot_count: 8
+  primary:
+    width: 640
+    height: 480
+  tcp:
+    bind_host: 127.0.0.1
+    port: 45700
+  output:
+    width: 640
+    height: 480
+    left_stream: camera0
+    right_stream: camera1
+
+imu:
+  enabled: true
+  driver: tcp
+  stall_exit_ms: 2000
+  slot_count: 2048
+  tcp:
+    bind_host: 127.0.0.1
+    port: 45702
+  output:
+    stream: imu0
