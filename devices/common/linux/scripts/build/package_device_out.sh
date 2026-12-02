@@ -1082,6 +1082,7 @@ for target in ${XR_PACKAGE_DEVICE_TARGETS:-$XR_TARGET_DEVICE}; do
       "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_video/profiles/pico4ultra_front_kb4.env"
       "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_spatial/profiles/pico4ultra_front_kb4.env"
       "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_runtime_adapter/pico4_ultra.json"
+      "$XR_OUT_ROOT/devices/pico4_ultra/configs/xr_runtime_adapter/pico4_ultra_kb4.json"
     )
   fi
   if [[ -f "$XR_OUT_ROOT/devices/$target/configs/xr_runtime_adapter/xr_21_joint_hand_viewer_verified.json" ]]; then

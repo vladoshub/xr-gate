@@ -59,6 +59,14 @@ bash run-pico-live.sh --usb --mode kb4
 On Windows, pass `-Usb -Mode kb4` to `run-pico-live.ps1`. Both sides use
 the same ports as the rectified profile. Use one profile at a time.
 
+The [KB4 runtime transform](configs/xr_runtime_adapter/pico4_ultra_kb4.json)
+adds 50° of local upward pitch to the HMD orientation. Mercury's camera-to-HMD
+transform includes the inverse pitch to keep the hands aligned with the world.
+The adapter raises the Basalt origin by 1.6 m along runtime Y for the HMD,
+FRAME joints, Mercury hands, and spatial mesh. The offset sets the nominal
+height at startup. Set `TRACKING_TRANSFORM_CONFIG` to a custom transform file
+for a different mounting correction or startup height.
+
 The sender rotates tag2 clockwise and tag3 counterclockwise by 90°, producing
 upright 480×640 views without cropping or interpolation. Capture Service
 publishes `camera0` (left, tag3) and `camera1` (right, tag2), as configured in the
